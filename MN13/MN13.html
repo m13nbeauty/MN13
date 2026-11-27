@@ -1,6 +1,57 @@
 <!DOCTYPE html>
 
 <html lang="zh-Hant"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="先了解你，再安排適合的保養。認識 MN13 的美容、美體課程、保養教學與預約流程。" name="description"/><title>MN13 Beauty｜美容・美體保養</title>
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HLTZESYWGP"></script>
+<script id="mn13-ga4">
+window.dataLayer=window.dataLayer||[];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js',new Date());
+const MN13_GA_ID='G-HLTZESYWGP';
+const MN13_PAGE_NAMES={about:'關於我們',courses:'課程介紹',care:'保養篇',diary:'肌膚日誌',booking:'預約流程'};
+const MN13_CARE_NAMES={cleansing:'卸洗教學',crystal:'矽晶保養'};
+let mn13LastSection='',mn13LastCare='';
+function mn13PageLocation(){
+ const u=new URL(location.href),safe=new URL(u.origin+u.pathname);
+ for(const key of ['utm_source','utm_medium','utm_campaign','utm_content','utm_term']){
+  const value=u.searchParams.get(key);
+  if(value && /^[a-zA-Z0-9_-]{1,100}$/.test(value))safe.searchParams.set(key,value);
+ }
+ if(/^#(?:about|courses|care|care-cleansing|care-crystal|diary|booking)$/.test(u.hash))safe.hash=u.hash;
+ return safe.href;
+}
+function mn13Track(name,params){
+ try{gtag('event',name,Object.assign({send_to:MN13_GA_ID,transport_type:'beacon',page_location:mn13PageLocation(),page_title:'MN13 Beauty｜美容・美體保養'},params));}catch(_){}
+}
+function mn13ActivePage(){
+ const page=document.querySelector('.page.active');
+ return page&&!page.hidden?page.id:'';
+}
+function mn13RecordCare(id){
+ if(!MN13_CARE_NAMES[id] || mn13ActivePage()!=='care' || mn13LastCare===id)return;
+ mn13LastCare=id;
+ mn13Track('care_view',{section_name:'保養篇',content_title:MN13_CARE_NAMES[id]});
+}
+function mn13RecordSection(id){
+ if(!MN13_PAGE_NAMES[id] || mn13ActivePage()!==id)return;
+ if(mn13LastSection!==id){
+  mn13LastSection=id;
+  if(id!=='care')mn13LastCare='';
+  mn13Track('section_view',{section_name:MN13_PAGE_NAMES[id]});
+ }
+ if(id==='care')mn13RecordCare(document.querySelector('.care-panel.active')?.id);
+}
+function mn13RecordCategory(category){
+ if(mn13ActivePage()!=='courses')return;
+ mn13Track('course_category_click',{section_name:'課程介紹',service_category:category==='all'?'全部課程':String(category||'').slice(0,100)});
+}
+function mn13RecordCourse(course){
+ if(mn13ActivePage()!=='courses')return;
+ mn13Track('service_view',{section_name:'課程介紹',service_name:String(course.title||'').slice(0,100),service_category:String(course.tag||'').slice(0,100)});
+}
+gtag('config',MN13_GA_ID,{page_location:mn13PageLocation(),page_title:'MN13 Beauty｜美容・美體保養',allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>
+
 <link rel="icon" type="image/svg+xml" href="./daisy-favicon-v1.svg"/>
 <link rel="canonical" href="https://m13nbeauty.github.io/MN13/MN13/MN13.html"/>
 <meta property="og:type" content="website"/>
@@ -781,14 +832,17 @@ function showPage(id,scroll=true){
  const route=careTab?'care-'+careTab:id;
  if(location.hash!=='#'+route)history.replaceState(null,'','#'+route);
  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ mn13RecordSection(id);
 }
 function toggleMenu(){const open=document.querySelector('.main-nav').classList.toggle('open');document.querySelector('.menu-toggle').setAttribute('aria-expanded',String(open))}
 function filterCourses(button){
+ if(!button)return;
+ mn13RecordCategory(button.dataset.filter);
  document.querySelectorAll('[data-filter]').forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
  document.querySelectorAll('.service-card').forEach(card=>card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter);
 }
 function setCategory(tag){const button=[...document.querySelectorAll('[data-filter]')].find(b=>b.dataset.filter===tag);if(button)filterCourses(button)}
-function showCare(id,button,updateUrl=true){document.querySelectorAll('.care-panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.care-tabs button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});if(updateUrl&&document.querySelector('#care').classList.contains('active'))history.replaceState(null,'','#care-'+id)}
+function showCare(id,button,updateUrl=true){document.querySelectorAll('.care-panel').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.care-tabs button').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button))});if(updateUrl&&document.querySelector('#care').classList.contains('active'))history.replaceState(null,'','#care-'+id);mn13RecordCare(id)}
 let lastCourseTrigger;
 function setCourseReadingText(selector,value){const target=document.querySelector(selector);target.replaceChildren();const lines=String(value||'').split(/\n+/);lines.forEach((line,i)=>{if(i)target.append(document.createElement('br'));const sentences=line.match(/[^。！？]+[。！？]?/g)||[];if(line.length>=70&&sentences.length>1){for(const sentence of sentences){const span=document.createElement('span');span.className='reading-sentence';span.textContent=sentence;target.append(span)}}else target.append(document.createTextNode(line))})}
 function openCourse(id){
@@ -798,6 +852,7 @@ function openCourse(id){
  const target=document.querySelector('#dialog-image');document.querySelector('#course-dialog').classList.remove('compact-course-photo');target.replaceChildren();
  for(const source of c.imgs||[]){const img=document.createElement('img');img.src=source;img.alt=c.title+'課程圖片';img.draggable=false;img.addEventListener('error',()=>{img.remove();if(!target.children.length)target.textContent='課程圖片更新中，歡迎 LINE 諮詢。'},{once:true});target.append(img)}
  const dialog=document.querySelector('#course-dialog');dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';
+ mn13RecordCourse(c);
 }
 function closeCourse(){document.querySelector('#course-dialog').close()}
 const dialog=document.querySelector('#course-dialog');
@@ -821,7 +876,49 @@ showPage(location.hash.slice(1)||'about',false);
   if(isProtectedImage(event.target)||(selected&&selected.rangeCount&&selected.getRangeAt(0).cloneContents().querySelector('img')))event.preventDefault();
  });
 })();
-</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261006-course-details"></script></body></html>
+</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261006-course-details"></script>
+<script id="mn13-ga4-links">
+(function(){
+ function trackLink(event){
+  if(event.type==='auxclick'&&event.button!==1)return;
+  if(!(event.target instanceof Element))return;
+  const typeButton=event.target.closest('.course-type-button');
+  if(typeButton && mn13ActivePage()==='courses'){
+   mn13RecordCategory(typeButton.dataset.serviceType==='body'?'美體':'美容');
+   return;
+  }
+  const link=event.target.closest('a[href]');
+  if(!link)return;
+  let url;try{url=new URL(link.href,location.href);}catch(_){return;}
+  if(!['https:','http:'].includes(url.protocol))return;
+  let type='',eventName='contact_click';
+  if(['lin.ee','line.me','www.line.me'].includes(url.hostname))type='LINE';
+  else if(/(^|\.)instagram\.com$/i.test(url.hostname)){
+   type=url.pathname.startsWith('/reel/')?'REELS':'Instagram';
+   if(type==='REELS')eventName='tutorial_link_click';
+  }else return;
+  const page=mn13ActivePage();
+  let position=MN13_PAGE_NAMES[page]||'其他位置';
+  if(link.closest('.site-header'))position='頁首';
+  else if(link.closest('.site-footer'))position='頁尾';
+  const params={section_name:position,contact_type:type,
+   link_text:(link.getAttribute('aria-label')||link.textContent||'').replace(/\s+/g,' ').trim().slice(0,100),
+   link_url:url.origin+url.pathname};
+  if(document.getElementById('course-dialog')?.open && link.closest('#course-dialog')){
+   params.section_name='課程介紹';
+   params.service_name=(document.getElementById('dialog-title')?.textContent||'').slice(0,100);
+   params.service_category=(document.getElementById('dialog-tag')?.textContent||'').slice(0,100);
+  }else if(page==='care'){
+   const care=document.querySelector('.care-panel.active')?.id;
+   if(MN13_CARE_NAMES[care])params.content_title=MN13_CARE_NAMES[care];
+  }
+  mn13Track(eventName,params);
+ }
+ document.addEventListener('click',trackLink,true);
+ document.addEventListener('auxclick',trackLink,true);
+})();
+</script>
+</body></html>
 
 
 
