@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {publicDocument,validate,mapImages} from '../content.mjs';
+const base=()=>({version:1,pageVisibility:{courses:true,diary:true},courses:[{id:'a',title:'水光',visible:true,sortOrder:0,category:'保濕',description:'保養',images:['github-private:media/x.jpg'],reviewNote:'PRIVATE NOTE'},{id:'b',title:'hidden',visible:false,sortOrder:1,category:'test',description:'test',images:[]}],journals:[{id:'j',title:'PRIVATE CASE',visible:false,consent:false,sortOrder:0,beforeImage:'https://example.test/private.jpg'}],faqs:[]});
+test('public projection excludes hidden records, private notes and unconsented cases',()=>{const pub=publicDocument(base()),text=JSON.stringify(pub);assert.equal(pub.courses.length,1);assert.equal(pub.journals.length,0);assert(!text.includes('PRIVATE'));assert(!text.includes('hidden'));});
+test('page-hidden journals remain excluded even when a case is visible and consented',()=>{const doc=base();doc.pageVisibility.diary=false;doc.journals[0].visible=true;doc.journals[0].consent=true;assert.deepEqual(publicDocument(doc).journals,[]);});
+test('rejects visible cases without consent and duplicate identifiers',()=>{const doc=base();doc.journals[0].visible=true;assert.throws(()=>validate(doc),/同意/);doc.journals=[];doc.courses[1].id='a';assert.throws(()=>validate(doc),/識別碼/);});
+test('image transforms preserve source and transform courses and both case images',()=>{const doc=base();doc.journals[0].afterImage='https://example.test/after.jpg';const next=mapImages(doc,s=>'mapped:'+s);assert(next.courses[0].images[0].startsWith('mapped:'));assert(next.journals[0].afterImage.startsWith('mapped:'));assert(!doc.courses[0].images[0].startsWith('mapped:'));});

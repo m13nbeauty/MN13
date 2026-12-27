@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {GitHub} from '../github.mjs';
+test('concurrent updates are rejected rather than force-overwritten',async()=>{const calls=[];const g=new GitHub('test',async(url,options)=>{calls.push({url,options});if(url.includes('/git/commits/')&&options.method===undefined)return Response.json({tree:{sha:'base-tree'}});if(url.endsWith('/git/trees'))return Response.json({sha:'next-tree'});if(url.endsWith('/git/commits'))return Response.json({sha:'next-commit'});if(url.includes('/git/refs/')){assert.equal(JSON.parse(options.body).force,false);return Response.json({}, {status:422});}throw Error('unexpected');});await assert.rejects(g.commit('owner/repo','old-head',[{path:'content.json',mode:'100644',type:'blob',content:'{}'}],'save'));assert.equal(calls.length,4);});
