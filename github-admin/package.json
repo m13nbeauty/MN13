@@ -1,0 +1,1 @@
+{"name":"mn13-github-admin","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node server.mjs","test":"node --test"}}

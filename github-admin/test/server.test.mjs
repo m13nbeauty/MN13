@@ -1,0 +1,4 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {server} from '../server.mjs';
+test('admin serves no tokens, rejects unauthenticated writes and invalid OAuth callbacks',async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;try{for(const path of ['/api/content','/api/session','/api/media/'+'a'.repeat(64)+'.jpg'])assert.equal((await fetch(origin+path)).status,401);assert.equal((await fetch(origin+'/api/content',{method:'POST',body:'{}'})).status,401);assert.equal((await fetch(origin+'/auth/callback?state=invalid&code=invalid')).status,401);assert.equal((await fetch(origin+'/../package.json')).status,404);const health=await fetch(origin+'/healthz');assert.equal(health.status,200);assert.equal(health.headers.get('x-frame-options'),'DENY');assert.equal((await fetch(origin+'/')).status,200);}finally{await new Promise(r=>server.close(r));}});
