@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-27T11:49:53.276Z",
+  "pageVisibility": {
+    "courses": true,
+    "diary": false
+  },
+  "courses": [
+    {
+      "id": "extraction",
+      "title": "手清粉刺",
+      "visible": true,
+      "sortOrder": 1,
+      "serviceType": "beauty",
+      "category": "淨化毛孔",
+      "summary": "手工粉刺清潔，搭配後續保養",
+      "feeling": "照鏡子時，總會注意到那些小顆粒？先把在意的地方說出來，一起討論清潔安排。",
+      "description": "以手工方式進行粉刺清潔，搭配後續肌膚保養。\n護理前先了解目前膚況，討論適合照顧的部位。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/9699bcae82670d20b7c633bbdf013ddd938a2de213799e529660c1022a612a5d.webp"
+      ]
+    },
+    {
+      "id": "crystal",
+      "title": "矽晶淨膚",
+      "visible": true,
+      "sortOrder": 2,
+      "serviceType": "beauty",
+      "category": "問題肌．養膚",
+      "summary": "臉部護理與居家照顧，一起安排",
+      "feeling": "保養做了不少，卻不確定如何接續照顧？讓課程與日常保養連在一起，照顧肌膚更有方向。",
+      "description": "以矽晶保養進行臉部護理，並重視後續居家照顧。\n課程前先確認當次膚況與保養安排。\n護理後可依官網「矽晶保養篇」查看天數與早晚照顧步驟。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/a7e3817353da3530a1f036aeb6e46b1fef64e7c14cbff6940ce12152cb33e7ff.webp"
+      ]
+    },
+    {
+      "id": "aqua",
+      "title": "女神水光養膚",
+      "visible": true,
+      "sortOrder": 3,
+      "serviceType": "beauty",
+      "category": "水煮蛋肌",
+      "summary": "以保濕為重點，照顧肌膚潤澤感",
+      "feeling": "洗完臉後覺得乾燥，日常保養也少了些潤澤感？留一段時間，把保濕照顧放回保養的重點。",
+      "description": "以保濕為重點的臉部保養，照顧肌膚的潤澤與光澤感。\n先了解日常保養習慣，再討論使用產品與照顧重點。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/07480ff8fa61a8bea82bb9826f3425f3eb079182e072e0a02fbdd85d18dd33fb.webp"
+      ]
+    },
+    {
+      "id": "exosome_youth",
+      "title": "外泌體彈潤美膚",
+      "visible": true,
+      "sortOrder": 5,
+      "serviceType": "beauty",
+      "category": "水煮蛋肌",
+      "summary": "給自己一段貴婦級的保養時光。",
+      "feeling": "",
+      "description": "忙碌之中，也值得留時間被細心照顧。\n搭配外泌體護膚品，以肌膚潤澤與保養需求為重點，依當下膚況討論適合的護理安排。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/558b207d581c899eb06f8e5032ef79abeb08df692759b9c1a379b1fbbf026eee.webp"
+      ]
+    },
+    {
+      "id": "firming",
+      "title": "黃金舒顏護理",
+      "visible": true,
+      "sortOrder": 8,
+      "serviceType": "beauty",
+      "category": "彈力．輪廓",
+      "summary": "撥筋按摩，搭配臉部保養",
+      "feeling": "忙著處理生活中的大小事，也想替自己留一段保養時間？放慢腳步，把注意力留給當下的感受。",
+      "description": "以原有撥筋按摩手法搭配臉部保養。\n先了解你在意的部位與力道偏好，再討論當次護理安排。\n按摩感受因人而異，不需要勉強忍耐不適。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/ca324335ac6e525f0d5489d69046fac107a4b909c52011d1404de01fc9ad6c0e.webp"
+      ]
+    },
+    {
+      "id": "eye",
+      "title": "眼部三合一",
+      "visible": true,
+      "sortOrder": 9,
+      "serviceType": "beauty",
+      "category": "重點呵護",
+      "summary": "眼周按摩與精華保養",
+      "feeling": "保養時，是否常略過眼周這一小塊肌膚？把眼周的潤澤照顧，也放進自己的保養安排。",
+      "description": "針對眼周肌膚進行保養，搭配原有眼周按摩與精華保養步驟。\n從你在意的眼周保養需求出發，確認當次照顧重點。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/fe53315880e49002886919a7280fb31837faecfabf4dac034482a46cc3a12438.webp"
+      ]
+    },
+    {
+      "id": "navel-candle",
+      "title": "臍燭",
+      "visible": true,
+      "sortOrder": 18,
+      "serviceType": "body",
+      "category": "美體保養",
+      "summary": "以腹部為重點的保養安排",
+      "feeling": "總把自己的休息往後放？留一段不用趕路的時間，專心照顧自己。",
+      "description": "以腹部為照顧重點的臍燭保養。\n安排前先了解服務內容與使用材料，確認是否符合你的需求。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/2e824235d3bc4698a76f8523ca3ceede358276a0fdd83b97479cad7359d5891d.webp"
+      ]
+    },
+    {
+      "id": "ear-candle",
+      "title": "耳燭",
+      "visible": true,
+      "sortOrder": 19,
+      "serviceType": "body",
+      "category": "美體保養",
+      "summary": "先了解服務，再安排自己的休息時光",
+      "feeling": "每天回應訊息與待辦，偶爾也想有一段不用回應的時間。先放慢腳步，聊聊你希望的保養感受。",
+      "description": "安排前先說明耳燭的實際服務內容與使用方式。\n了解注意事項後，再決定是否預約；本課程不以清除耳垢或處理耳部疾病為目的。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/37a3658f7352efca29654b82555429e481bb0ca3febbda7c00b5dd5fd2c8380f.webp"
+      ]
+    },
+    {
+      "id": "ocean-aroma",
+      "title": "海漾香氛",
+      "visible": true,
+      "sortOrder": 20,
+      "serviceType": "body",
+      "category": "美體保養",
+      "summary": "海鹽搭配身體按摩，照顧在意的部位",
+      "feeling": "久坐或久站了一整天，想給身體一段休息時間？把你在意的部位告訴我們，讓照顧自己排進生活。",
+      "description": "以海鹽搭配身體按摩，照顧你在意的部位。\n護理前先討論保養重點與力道偏好，依當天感受調整安排。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/5882b1bf6d94b5e278d165d7f16e4c0d3bdba76551654e05310467008007eb61.webp"
+      ]
+    },
+    {
+      "id": "back-massage",
+      "title": "擀筋",
+      "visible": true,
+      "sortOrder": 21,
+      "serviceType": "body",
+      "category": "美體保養",
+      "summary": "以背部為重點的擀筋按摩",
+      "feeling": "肩上扛的事情很多，背部的感受卻總留到最後才想到？這一刻，先替自己留點時間。",
+      "description": "以背部擀筋按摩為主，將保養重點放在背部。\n護理前先說明你在意的部位與能接受的力道，過程中可隨時反映感受。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/96d6e516394bd4f514c36a33a0d13c0e1ff6810c10fd0a25be1af7fcc6b1bf5b.webp"
+      ]
+    },
+    {
+      "id": "body-acid",
+      "title": "汰酸",
+      "visible": true,
+      "sortOrder": 25,
+      "serviceType": "body",
+      "category": "美體保養",
+      "summary": "身體按摩，重視部位與力道的溝通",
+      "feeling": "身體總有放不下的緊繃感，卻不知道怎麼說？從最在意的部位開始，不需要勉強忍耐。",
+      "description": "以按摩進行身體保養，照顧你在意的部位。\n護理前先說明能接受的力道，依當天感受討論安排。\n按摩感受因人而異，不需要為了保養而勉強忍耐。",
+      "images": [
+        "https://m13nbeauty.github.io/MN13/MN13/media/content/aa68bafe3c02e9773dedce9bff460c20e3b958f223163ef3d2417e8f352cfa47.webp"
+      ]
+    }
+  ],
+  "journals": [],
+  "faqs": [
+    {
+      "id": "faq-1",
+      "title": "不知道適合哪堂課，可以先詢問嗎？",
+      "visible": true,
+      "sortOrder": 0,
+      "answer": "可以。先告訴我們你目前的狀態與最在意的地方，小如如會和你討論適合的保養方向，不需要先選好課程。"
+    },
+    {
+      "id": "faq-2",
+      "title": "第一次到店，會如何安排？",
+      "visible": true,
+      "sortOrder": 1,
+      "answer": "我們會先了解你的膚況、身體感受與日常習慣，再討論這次想照顧的重點，調整適合你的保養安排。"
+    },
+    {
+      "id": "faq-3",
+      "title": "課程費用什麼時候確認？",
+      "visible": true,
+      "sortOrder": 2,
+      "answer": "課程內容與費用會在開始前與你確認，確認後再安排保養。也歡迎先透過官方 LINE 詢問。"
+    },
+    {
+      "id": "faq-4",
+      "title": "工作室地址在哪裡？",
+      "visible": true,
+      "sortOrder": 3,
+      "answer": "目前服務地點位於工作室，採完全預約制。預約成功後，會提供確切地址。"
+    }
+  ]
+}
