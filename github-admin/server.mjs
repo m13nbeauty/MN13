@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {GitHub,GitHubError} from './github.mjs';
 import {PRIVATE_PREFIX,validate,mapImages,imageValues,publicDocument} from './content.mjs';
 const root=new URL('../MN13/',import.meta.url),sessions=new Map(),pending=new Map(),locks=new Set();
-const allowedId='246479644',privateRepo='m13nbeauty/MN13-content',publicRepo='m13nbeauty/MN13';
+const allowedIds=new Set(['246479644','274752144']),privateRepo='m13nbeauty/MN13-content',publicRepo='m13nbeauty/MN13';
 const origin=process.env.ADMIN_ORIGIN?.replace(/\/$/,''),clientId=process.env.GITHUB_CLIENT_ID,secret=process.env.GITHUB_CLIENT_SECRET;
 const cookieName='__Host-mn13_session',stateCookie='__Host-mn13_oauth';
 const random=()=>randomBytes(32).toString('base64url');
@@ -21,7 +21,7 @@ async function session(req){const s=sessions.get(parseCookies(req)[cookieName]);
 function csrf(req,s){if(req.headers.origin!==origin||!eq(req.headers['x-mn13-csrf'],s.csrf))throw Object.assign(Error('請重新整理後台後重試。'),{status:403});}
 function toClient(doc){return mapImages(doc,src=>src.startsWith(PRIVATE_PREFIX)?origin+'/api/media/'+src.slice(PRIVATE_PREFIX.length):src);}
 function toStored(doc){return mapImages(doc,src=>src.startsWith(origin+'/api/media/')?PRIVATE_PREFIX+src.slice((origin+'/api/media/').length):src);}
-async function requireAccess(g){const user=await g.api('/user');if(String(user.id)!==allowedId)throw Object.assign(Error('只有 MN13 管理帳號可以登入。'),{status:403});const a=await g.api('/repos/'+privateRepo),b=await g.api('/repos/'+publicRepo);if(!a.private||!a.permissions?.push||!b.permissions?.push)throw Object.assign(Error('請確認 MN13-content 為私人儲存庫，並授權兩個 MN13 儲存庫的讀寫權限。'),{status:403});return user;}
+async function requireAccess(g){const user=await g.api('/user');if(!allowedIds.has(String(user.id)))throw Object.assign(Error('此帳號沒有 MN13 管理權限。'),{status:403});const a=await g.api('/repos/'+privateRepo),b=await g.api('/repos/'+publicRepo);if(!a.private||!a.permissions?.push||!b.permissions?.push)throw Object.assign(Error('請確認 MN13-content 為私人儲存庫，並授權兩個 MN13 儲存庫的讀寫權限。'),{status:403});return user;}
 async function publish(g,doc,sourceSha){let pub=publicDocument(doc),entries=[],mapping=new Map();
  for(const src of new Set(imageValues(pub))){if(!src.startsWith(PRIVATE_PREFIX))continue;const path=src.slice('github-private:'.length);if(!/^media\/[a-f0-9]{64}\.(png|jpg|webp)$/.test(path))throw Error('圖片路徑不正確。');const file=await g.file(privateRepo,path);const bytes=Buffer.from(file.content,'base64'),sha=await g.blob(publicRepo,bytes),dest='MN13/media/content/'+path.slice(6);entries.push({path:dest,mode:'100644',type:'blob',sha});mapping.set(src,'https://m13nbeauty.github.io/MN13/'+dest);}
  pub=mapImages(pub,src=>mapping.get(src)||src);
@@ -38,9 +38,9 @@ export const server=http.createServer(async(req,res)=>{res.setHeader('Cache-Cont
  }
  if(path==='/auth/callback'&&req.method==='GET'){
   const state=url.searchParams.get('state'),p=pending.get(state);pending.delete(state);if(!p||p.expires<Date.now()||!eq(state,parseCookies(req)[stateCookie]))throw Object.assign(Error('登入驗證已過期，請重新登入。'),{status:401});
-  const t=await oauth({code:url.searchParams.get('code'),redirect_uri:origin+'/auth/callback',code_verifier:p.verifier}),g=new GitHub(t.access_token);await requireAccess(g);const sid=random();sessions.set(sid,{token:t.access_token,refresh:t.refresh_token,tokenExpires:Date.now()+(t.expires_in||28800)*1000,expires:Date.now()+30*86400000,csrf:random()});return redirect(res,'/',[cookie(cookieName,sid,30*86400),cookie(stateCookie,'',0)]);
+  const t=await oauth({code:url.searchParams.get('code'),redirect_uri:origin+'/auth/callback',code_verifier:p.verifier}),g=new GitHub(t.access_token);const user=await requireAccess(g);const sid=random();sessions.set(sid,{login:user.login,token:t.access_token,refresh:t.refresh_token,tokenExpires:Date.now()+(t.expires_in||28800)*1000,expires:Date.now()+30*86400000,csrf:random()});return redirect(res,'/',[cookie(cookieName,sid,30*86400),cookie(stateCookie,'',0)]);
  }
- if(path==='/api/session'){const s=await session(req);return json(res,200,{login:'m13nbeauty',csrf:s.csrf});}
+ if(path==='/api/session'){const s=await session(req);return json(res,200,{login:s.login,csrf:s.csrf});}
  if(path==='/api/logout'&&req.method==='POST'){const s=await session(req);csrf(req,s);sessions.delete(parseCookies(req)[cookieName]);res.setHeader('Set-Cookie',cookie(cookieName,'',0));return json(res,200,{ok:true});}
  if(path.startsWith('/api/')){
   const s=await session(req),g=new GitHub(s.token);
