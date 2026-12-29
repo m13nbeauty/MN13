@@ -1006,22 +1006,22 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 #courses .body-additions-grid .service-card{border-left:1px solid var(--line);border-top:1px solid var(--line)}
 @media(max-width:700px){#courses :is(.body-main-grid,.body-additions-grid) .service-card{padding:20px}#courses :is(.body-main-grid,.body-additions-grid) .service-name{font-size:23px}}
 </style><style>
-/* MOON SPA: smaller supporting photographs */
-#courses .body-course-guide.body-photo-guide{grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,4vw,64px);max-width:1040px;margin:30px auto 38px}
-#courses .body-photo-guide .body-guide-photo{height:auto;aspect-ratio:4/3;max-width:340px;border-radius:4px 54px 4px 4px}
-#courses .body-photo-guide .body-guide-copy{padding:16px 0}
-#courses .body-photo-guide h3{font-size:clamp(28px,2.5vw,38px);line-height:1.5;margin:10px 0 16px}
-#courses .services-grid.body-main-grid{max-width:1120px;margin-left:auto;margin-right:auto}
-#courses .body-main-grid .course-cover{width:min(100%,240px);height:auto;aspect-ratio:8/5;align-self:flex-start;border-radius:4px 24px 4px 4px;margin-bottom:18px;object-fit:cover}
-#courses .body-additions{max-width:1120px;margin-left:auto;margin-right:auto}
-#courses .body-additions-grid{gap:24px}
-#courses .body-additions-grid .service-card{display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 22px;align-content:start;padding:22px}
-#courses .body-additions-grid .course-cover{grid-column:1;grid-row:1/5;width:128px;height:128px;aspect-ratio:1;object-fit:cover;align-self:start;margin:0;border-radius:4px 24px 4px 4px}
-#courses .body-additions-grid :is(.service-category,.service-name,.service-hint,.service-link){grid-column:2}
-#courses .body-additions-grid .service-name{font-size:23px;margin:7px 0 10px}
-#courses .body-additions-grid .service-link{margin-top:15px}
-@media(max-width:900px){#courses .body-additions-grid{grid-template-columns:1fr}}
-@media(max-width:700px){#courses .body-course-guide.body-photo-guide{grid-template-columns:minmax(0,1fr);gap:12px;margin:24px 0 28px}#courses .body-photo-guide .body-guide-photo{width:min(100%,300px);max-width:300px;aspect-ratio:4/3}#courses .body-photo-guide .body-guide-copy{padding:12px 0}#courses .body-main-grid .course-cover{width:min(100%,240px);max-width:240px}#courses .body-additions-grid .service-card{grid-template-columns:100px minmax(0,1fr);gap:0 16px;padding:18px}#courses .body-additions-grid .course-cover{width:100px;height:100px}}
+/* MOON SPA: compact photo-and-text layout */
+#courses .body-course-guide.body-photo-guide{grid-template-columns:300px minmax(0,1fr);gap:36px;max-width:1120px;margin:28px auto 32px}
+#courses .body-photo-guide .body-guide-photo{width:100%;height:auto;aspect-ratio:4/3;max-width:300px;border-radius:4px 48px 4px 4px}
+#courses .body-photo-guide .body-guide-copy{padding:10px 0}
+#courses .body-photo-guide h3{font-size:clamp(28px,2.5vw,36px);line-height:1.5;margin:10px 0 14px}
+#courses .services-grid.body-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:1120px;margin-left:auto;margin-right:auto;gap:20px;border:0}
+#courses .body-additions{max-width:1120px;margin-left:auto;margin-right:auto;padding-top:32px;margin-top:32px}
+#courses .body-additions-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#courses :is(.body-main-grid,.body-additions-grid) .service-card{display:grid;grid-template-columns:128px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:0 22px;align-content:start;padding:22px;border:1px solid var(--line);min-width:0}
+#courses :is(.body-main-grid,.body-additions-grid) .course-cover{grid-column:1;grid-row:1/5;width:128px;height:128px;max-width:128px;aspect-ratio:1;object-fit:cover;align-self:start;margin:0;border-radius:4px 24px 4px 4px}
+#courses :is(.body-main-grid,.body-additions-grid) :is(.service-category,.service-name,.service-hint,.service-link){grid-column:2}
+#courses :is(.body-main-grid,.body-additions-grid) .service-name{font-size:23px;margin:7px 0 10px}
+#courses :is(.body-main-grid,.body-additions-grid) .service-hint{font-size:14px;line-height:1.8}
+#courses :is(.body-main-grid,.body-additions-grid) .service-link{margin-top:15px}
+@media(max-width:900px){#courses .services-grid.body-main-grid,#courses .body-additions-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){#courses .body-course-guide.body-photo-guide{grid-template-columns:minmax(0,1fr);gap:12px;margin:24px 0 26px}#courses .body-photo-guide .body-guide-photo{width:min(100%,300px);max-width:300px;aspect-ratio:4/3}#courses .body-photo-guide .body-guide-copy{padding:10px 0}#courses :is(.body-main-grid,.body-additions-grid) .service-card{grid-template-columns:100px minmax(0,1fr);gap:0 16px;padding:18px}#courses :is(.body-main-grid,.body-additions-grid) .course-cover{width:100px;height:100px;max-width:100px}}
 </style></head><body>
 <a class="skip-link" href="#main">跳至主要內容</a>
 <header class="site-header"><a class="logo" href="#about" onclick="showPage('about')">MN13 <span>Beauty</span></a><button aria-expanded="false" aria-label="開啟選單" class="menu-toggle" onclick="toggleMenu()">選單 <span>☰</span></button><nav aria-label="主選單" class="main-nav"><a data-page="about" href="#about" onclick="showPage('about')">關於我們</a><a data-page="courses" href="#courses" onclick="showPage('courses')" hidden>課程介紹</a><a data-page="care" href="#care" onclick="showPage('care')">保養篇</a><a data-page="diary" href="#diary" onclick="showPage('diary')" hidden>肌膚日誌</a><a data-page="booking" href="#booking" onclick="showPage('booking')">預約流程</a></nav><a class="header-book" href="https://lin.ee/8NyVW9j" rel="noopener" target="_blank">諮詢與預約 ↗</a></header>
