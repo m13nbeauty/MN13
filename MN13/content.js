@@ -28,12 +28,12 @@ function render(data){if(data.version!==1||!Array.isArray(data.courses)||!Array.
  const b=el('button','service-card');b.type='button';b.dataset.category=c.category;b.onclick=()=>openCourse(c.id);
  const cover=image(c.images?.[0],c.title,'course-cover');if(cover)b.append(cover);else b.append(el('span','course-cover course-cover-empty',type==='body'?'MOON SPA':'MN13'));
  if(type==='body'){
- const summaries={'ocean-aroma':'海鹽搭配特色按摩，享受全身輕盈舒展。','back-massage':'搭配擀筋手法，照顧在意的緊繃部位。','body-acid':'為熟悉深層力道的你，安排進階按摩照顧。','ear-candle':'搭配頭部、肩頸按摩，享受閉眼放鬆的時光。','navel-candle':'搭配腹部按摩，給平常少照顧的部位細緻呵護。'};
- const copy=el('span','body-card-copy');copy.append(el('span','service-name',c.title),el('span','service-hint',summaries[c.id]||c.summary),el('span','service-link','查看課程 ↗'));b.append(copy);
+
+ const copy=el('span','body-card-copy');copy.append(el('span','service-name',c.title),el('span','service-hint',c.summary),el('span','service-link','查看課程 ↗'));b.append(copy);
  }else b.append(el('span','service-category',c.category),el('span','service-name',c.title),el('span','service-hint',c.summary),el('span','service-link','查看課程 ↗'));
  target.append(b)}
  let selectedType='beauty';
- function renderGroup(type){const isBody=type==='body';bodyGuide.hidden=!isBody;grid.classList.toggle('body-main-grid',isBody);selectedType=type;grid.replaceChildren();additionGrid.replaceChildren();typeTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceType===type)));const group=visible.filter(c=>courseType(c)===type),categories=isBody?[]:['all',...new Set(group.map(c=>c.category))];
+ function renderGroup(type){const isBody=type==='body';bodyGuide.hidden=!isBody;grid.classList.toggle('body-main-grid',isBody);selectedType=type;grid.replaceChildren();filters.replaceChildren();additionGrid.replaceChildren();typeTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceType===type)));const group=visible.filter(c=>courseType(c)===type),categories=isBody?[]:['all',...new Set(group.map(c=>c.category))];
  categories.forEach((category,i)=>{const b=el('button','filter'+(i===0?' active':''),category==='all'?'全部美容':category);b.type='button';b.dataset.filter=category;b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>filterCourses(b);filters.append(b)});filters.hidden=isBody||!group.length;
  group.forEach(c=>{if(isBody&&c.id==='body-consultation')return;const extra=isBody&&['ear-candle','navel-candle'].includes(c.id);appendCourse(c,extra?additionGrid:grid,type)});
  additions.hidden=!isBody||!additionGrid.children.length;
