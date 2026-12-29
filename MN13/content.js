@@ -2,7 +2,9 @@
 'use strict';
 function el(tag,cls,value){const node=document.createElement(tag);if(cls)node.className=cls;if(value!==undefined)node.textContent=value;return node}
 function safeImage(src){try{const u=new URL(src,location.href);return u.protocol==='https:'||(u.origin===location.origin&&u.protocol==='http:')}catch{return false}}
-function image(src,alt,cls){if(!safeImage(src))return null;const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';im.draggable=false;im.addEventListener('error',()=>im.remove(),{once:true});return im}
+const gradedPhotoNames=new Set(["course-exosome-youth-20261004-v3.webp","course-firming-20261004-v3.webp","course-eye-20261004-v3.webp","course-crystal-20261004-v3.webp","course-extraction-20261004-v3.webp","course-back-massage-20261004-v2.webp","studio-care-detail-20261226-v1.webp","course-aqua-20261004-v3.webp","course-body-acid-20261004-v2.webp","course-ear-candle-20261004-v2.webp"]);
+function gradedPhotoSource(src){if(typeof src!=='string')return src;try{const u=new URL(src,location.href);if(u.origin==='https://m13nbeauty.github.io'&&u.pathname.startsWith('/MN13/MN13/media/')&&gradedPhotoNames.has(u.pathname.split('/').pop())){u.searchParams.set('v','20261229-softlight');return u.href}}catch{}return src}
+function image(src,alt,cls){src=gradedPhotoSource(src);if(!safeImage(src))return null;const im=el('img',cls);im.src=src;im.alt=alt;im.loading='lazy';im.draggable=false;im.addEventListener('error',()=>im.remove(),{once:true});return im}
 function order(items){return [...items].filter(x=>x.visible===true).sort((a,b)=>a.sortOrder-b.sortOrder)}
 let pageVisibility={courses:false,diary:false};
 const originalShowPage=showPage;
@@ -38,7 +40,7 @@ function render(data){if(data.version!==1||!Array.isArray(data.courses)||!Array.
  group.forEach(c=>{if(isBody&&c.id==='body-consultation')return;const extra=isBody&&['ear-candle','navel-candle'].includes(c.id);appendCourse(c,extra?additionGrid:grid,type)});
  additions.hidden=!isBody||!additionGrid.children.length;
  if(!group.length)grid.append(el('p','course-empty',(isBody?'美體':'美容')+'課程整理中，歡迎聯繫我們。'));}
- visible.forEach(c=>{courses[c.id]={tag:c.category,title:c.title,hint:c.summary,desc:c.description,feeling:c.feeling,audience:c.audience,imgs:(c.images||[]).filter(safeImage)}});
+ visible.forEach(c=>{courses[c.id]={tag:c.category,title:c.title,hint:c.summary,desc:c.description,feeling:c.feeling,audience:c.audience,imgs:(c.images||[]).filter(safeImage).map(gradedPhotoSource)}});
  for(const [type,label] of [['beauty','美容'],['body','美體']]){const b=el('button','course-type-button',label);b.type='button';b.dataset.serviceType=type;b.onclick=()=>renderGroup(type);typeTabs.append(b)}renderGroup(selectedType);
  const originalSetCategory=setCategory;setCategory=function(category){if(selectedType!=='beauty')renderGroup('beauty');return originalSetCategory(category)};
  const diary=document.querySelector('#diary .diary-grid');if(!diary)return;diary.replaceChildren();
