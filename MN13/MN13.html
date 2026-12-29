@@ -957,6 +957,26 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 #course-dialog #extraction-care-feature{padding:20px;background:#fcf7f7;border-radius:14px;margin:20px 0 0}
 #course-dialog #extraction-care-feature h3{font-size:20px;line-height:1.7;color:#6d513e;margin:0 0 10px}
 #course-dialog #extraction-care-feature p{font-size:14px;line-height:1.9;margin:0;color:#826e5c}
+</style><style>
+/* First visit and massage selection */
+#courses .body-course-guide{display:grid;grid-template-columns:minmax(220px,.75fr) minmax(0,1.7fr);padding:0;margin:28px 0 44px;border:0;border-top:1px solid #e5dad5;border-bottom:1px solid #e5dad5;gap:0}
+#courses .body-course-guide[hidden]{display:none}
+.body-first-visit{background:linear-gradient(135deg,#f6eae9,#faf5f2);padding:32px}
+.body-guide-eyebrow{display:block;font-size:10px;letter-spacing:2.5px;color:#a17c79;margin-bottom:16px}
+#courses .body-course-guide h3{font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.5;margin:0 0 14px;white-space:pre-line}
+#courses .body-course-guide p{font-size:14px;line-height:1.9;margin:8px 0 18px}
+.body-guide-link{font:inherit;background:none;border:0;border-bottom:1px solid #a17c79;color:#795951;padding:8px 0;cursor:pointer}
+.body-guide-selection{padding:32px 40px}
+.body-massage-scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;margin-top:26px}
+.body-massage-scale:before{content:"";height:1px;background:linear-gradient(90deg,#dbc2c2,#b4838c);position:absolute;bottom:9px;left:16.666%;right:16.666%}
+.body-scale-option{position:relative;display:flex;flex-direction:column;align-items:center;gap:11px;font:inherit;background:none;border:0;padding:4px 6px 0;color:#6d513e;cursor:pointer}
+.body-scale-option strong{font-size:19px;font-weight:400}.body-scale-label{font-size:12px;background:#f5e9e8;padding:3px 10px;border-radius:3px}
+.body-scale-dot{display:block;width:17px;height:17px;background:#cfa7ac;border:3px solid #fdfaf5;border-radius:50%;box-sizing:content-box}
+.body-scale-option:nth-child(2) .body-scale-dot{background:#b88d95}.body-scale-option:nth-child(3) .body-scale-dot{background:#9d6e79}
+.body-scale-option:hover strong{text-decoration:underline;text-underline-offset:5px}.body-scale-option:focus-visible,.body-guide-link:focus-visible{outline:2px solid #9d6e79;outline-offset:5px}
+.body-scale-ends{display:flex;justify-content:space-between;font-size:12px;color:#8f7b6e;margin:5px 0 0}
+#courses .body-course-guide .body-guide-note{font-size:12px;color:#8f7b6e;margin:15px 0 0;text-align:center}
+@media(max-width:700px){#courses .body-course-guide{grid-template-columns:1fr}.body-first-visit{padding:25px}.body-guide-selection{padding:25px 18px}.body-scale-option strong{font-size:17px}.body-scale-label{font-size:11px;padding:3px 7px}}
 </style></head><body>
 <a class="skip-link" href="#main">跳至主要內容</a>
 <header class="site-header"><a class="logo" href="#about" onclick="showPage('about')">MN13 <span>Beauty</span></a><button aria-expanded="false" aria-label="開啟選單" class="menu-toggle" onclick="toggleMenu()">選單 <span>☰</span></button><nav aria-label="主選單" class="main-nav"><a data-page="about" href="#about" onclick="showPage('about')">關於我們</a><a data-page="courses" href="#courses" onclick="showPage('courses')" hidden>課程介紹</a><a data-page="care" href="#care" onclick="showPage('care')">保養篇</a><a data-page="diary" href="#diary" onclick="showPage('diary')" hidden>肌膚日誌</a><a data-page="booking" href="#booking" onclick="showPage('booking')">預約流程</a></nav><a class="header-book" href="https://lin.ee/8NyVW9j" rel="noopener" target="_blank">諮詢與預約 ↗</a></header>
@@ -1166,7 +1186,7 @@ showPage(location.hash.slice(1)||'about',false);
   if(isProtectedImage(event.target)||(selected&&selected.rangeCount&&selected.getRangeAt(0).cloneContents().querySelector('img')))event.preventDefault();
  });
 })();
-</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-body-care"></script>
+</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-body-guide-c"></script>
 <script id="mn13-ga4-links">
 (function(){
  function trackLink(event){
