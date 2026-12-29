@@ -1022,6 +1022,30 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 #courses :is(.body-main-grid,.body-additions-grid) .service-link{margin-top:15px}
 @media(max-width:900px){#courses .services-grid.body-main-grid,#courses .body-additions-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){#courses .body-course-guide.body-photo-guide{grid-template-columns:minmax(0,1fr);gap:12px;margin:24px 0 26px}#courses .body-photo-guide .body-guide-photo{width:min(100%,300px);max-width:300px;aspect-ratio:4/3}#courses .body-photo-guide .body-guide-copy{padding:10px 0}#courses :is(.body-main-grid,.body-additions-grid) .service-card{grid-template-columns:100px minmax(0,1fr);gap:0 16px;padding:18px}#courses :is(.body-main-grid,.body-additions-grid) .course-cover{width:100px;height:100px;max-width:100px}}
+</style><style id="moon-spa-balanced-layout">
+/* MOON SPA: balanced three-part introduction and course details */
+#courses .body-course-guide.body-photo-guide{grid-template-columns:300px minmax(0,1fr) minmax(0,1fr);gap:clamp(26px,3vw,56px);width:100%;max-width:none;align-items:center;margin:28px 0 40px}
+#courses .body-photo-guide .body-guide-photo{width:300px;max-width:300px}
+#courses .body-photo-guide .body-guide-copy{padding:0}
+#courses .body-photo-guide h3{font-size:clamp(28px,2.2vw,38px);margin:10px 0;line-height:1.55}
+.body-first-consultation{border-left:1px solid var(--line);padding:8px 0 8px clamp(24px,3vw,48px)}
+.body-first-consultation h4{font-size:22px;font-weight:400;margin:0 0 12px;color:#6d513e}
+#courses .body-first-consultation p{font-size:14px;line-height:1.9;max-width:30em;margin:0 0 12px}
+.body-first-consultation .body-guide-eyebrow{margin-bottom:12px}
+.body-first-consultation .body-guide-link{margin-top:6px}
+#courses .services-grid.body-main-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:0}
+#courses :is(.body-main-grid,.body-additions-grid) .service-card{border:0;border-top:1px solid var(--line);border-radius:0;grid-template-rows:auto auto auto auto auto 1fr;padding:26px 24px;gap:0 22px}
+#courses .body-main-grid .service-card+.service-card{border-left:1px solid var(--line)}
+#courses :is(.body-main-grid,.body-additions-grid) .course-cover{grid-row:1/7;width:128px;height:128px;max-width:128px}
+#courses :is(.body-main-grid,.body-additions-grid) .service-hint::before{content:none;display:none}
+#courses :is(.body-main-grid,.body-additions-grid) .service-hint{max-width:none;line-height:1.8}
+#courses :is(.body-main-grid,.body-additions-grid) :is(.body-card-feature,.body-card-tags){grid-column:2;min-width:0}
+.body-card-feature{display:block;font-size:13px;line-height:1.8;color:#786452;margin-top:12px}
+.body-card-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.body-card-tags span{font-size:11px;line-height:1.6;color:#7c6959;border:1px solid #e5ddd4;border-radius:999px;padding:3px 9px}
+#courses .body-additions-grid{gap:24px}
+@media(max-width:1250px){#courses .body-course-guide.body-photo-guide{grid-template-columns:230px minmax(0,1fr);gap:24px}#courses .body-photo-guide .body-guide-photo{width:230px;max-width:230px}.body-first-consultation{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:22px 0 0}#courses .body-first-consultation p{max-width:48em}#courses .services-grid.body-main-grid{grid-template-columns:1fr}#courses .body-main-grid .service-card+.service-card{border-left:0}}
+@media(max-width:700px){#courses .body-course-guide.body-photo-guide{grid-template-columns:1fr;gap:18px}#courses .body-photo-guide .body-guide-photo{width:min(100%,300px);max-width:300px}.body-first-consultation{grid-column:auto}#courses :is(.body-main-grid,.body-additions-grid) .service-card{grid-template-columns:100px minmax(0,1fr);padding:22px 0;gap:0 16px}#courses :is(.body-main-grid,.body-additions-grid) .course-cover{width:100px;height:100px;max-width:100px}}
 </style></head><body>
 <a class="skip-link" href="#main">跳至主要內容</a>
 <header class="site-header"><a class="logo" href="#about" onclick="showPage('about')">MN13 <span>Beauty</span></a><button aria-expanded="false" aria-label="開啟選單" class="menu-toggle" onclick="toggleMenu()">選單 <span>☰</span></button><nav aria-label="主選單" class="main-nav"><a data-page="about" href="#about" onclick="showPage('about')">關於我們</a><a data-page="courses" href="#courses" onclick="showPage('courses')" hidden>課程介紹</a><a data-page="care" href="#care" onclick="showPage('care')">保養篇</a><a data-page="diary" href="#diary" onclick="showPage('diary')" hidden>肌膚日誌</a><a data-page="booking" href="#booking" onclick="showPage('booking')">預約流程</a></nav><a class="header-book" href="https://lin.ee/8NyVW9j" rel="noopener" target="_blank">諮詢與預約 ↗</a></header>
@@ -1231,7 +1255,7 @@ showPage(location.hash.slice(1)||'about',false);
   if(isProtectedImage(event.target)||(selected&&selected.rangeCount&&selected.getRangeAt(0).cloneContents().querySelector('img')))event.preventDefault();
  });
 })();
-</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-moon-compact"></script>
+</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-moon-balanced"></script>
 <script id="mn13-ga4-links">
 (function(){
  function trackLink(event){
