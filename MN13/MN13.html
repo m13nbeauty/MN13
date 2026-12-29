@@ -753,6 +753,7 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 @media(max-width:900px){#courses .services-grid{grid-template-columns:1fr}}
 @media(max-width:600px){#courses .service-card{grid-template-columns:96px minmax(0,1fr);column-gap:18px;padding:22px 16px;min-height:190px}#courses .course-cover{width:96px;height:96px;border-radius:22px 22px 8px 8px}#courses .service-name{font-size:21px}}
 
+.body-course-guide{margin:24px 0 32px;padding:22px 0;border-top:1px solid #ded6ce;border-bottom:1px solid #ded6ce;color:#6d594b}.body-course-guide[hidden]{display:none}.body-course-guide h3{font-size:22px;font-weight:400;margin:0 0 12px}.body-course-guide p{line-height:1.9;margin:8px 0;max-width:48em}.body-course-levels{font-weight:600}.body-consultation-visual{min-height:340px;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#f8f4f1;color:#6d513e;text-align:center;padding:36px}.body-consultation-visual span{font-size:11px;letter-spacing:3px}.body-consultation-visual h3{font-size:32px;font-weight:400}.body-consultation-visual p{font-size:15px}#body-course-audience h3{font-size:18px;font-weight:400;margin-bottom:18px}
 </style><style>/* Use the supplied original cutouts without sprite cropping. */
 #crystal .crystal-product-visual.repair img,#crystal .crystal-product-visual.sun img,#crystal .crystal-product-visual.mask img,#crystal .crystal-product-visual.egf img{width:100%;height:100%;left:0;top:0;object-fit:contain}
 </style><style>
@@ -1132,10 +1133,14 @@ function openCourse(id){
  document.querySelector('#aqua-serum-feature').hidden=id!=='aqua';
  document.querySelector('#aqua-audience').hidden=id!=='aqua';
  document.querySelector('#course-dialog').classList.toggle('aqua-course',id==='aqua');
+ let bodyAudience=document.querySelector('#body-course-audience');
+ if(!bodyAudience){bodyAudience=document.createElement('section');bodyAudience.id='body-course-audience';bodyAudience.className='dialog-section';const heading=document.createElement('h3');heading.textContent='適合這樣的你';const list=document.createElement('ul');list.className='aqua-audience-tags';bodyAudience.append(heading,list);story.insertBefore(bodyAudience,story.querySelector('.dialog-actions'))}
+ bodyAudience.hidden=!Array.isArray(c.audience)||!c.audience.length;const bodyTags=bodyAudience.querySelector('ul');bodyTags.replaceChildren();for(const tag of c.audience||[]){const li=document.createElement('li');li.textContent=tag;bodyTags.append(li)}
  lastCourseTrigger=document.activeElement;
  document.querySelector('#dialog-tag').textContent=c.tag;document.querySelector('#dialog-title').textContent=c.title;document.querySelector('#dialog-summary').textContent=id==='aqua'?'喜歡的水光感，是肌膚透出的潤澤光采。':(c.hint||'');const points=document.querySelector('#dialog-desc');points.replaceChildren();for(const text of (c.desc||'').split(/\n+/).filter(t=>t.trim())){const item=document.createElement('li');item.textContent=text;points.append(item)}document.querySelector('#dialog-description-section').hidden=!c.desc?.trim();setCourseReadingText('#dialog-feeling',c.feeling);document.querySelector('#dialog-feeling-section').hidden=!c.feeling?.trim();
  const target=document.querySelector('#dialog-image');document.querySelector('#course-dialog').classList.remove('compact-course-photo');target.replaceChildren();
  for(const source of c.imgs||[]){const img=document.createElement('img');img.src=source;img.alt=c.title+'課程圖片';img.draggable=false;img.addEventListener('error',()=>{img.remove();if(!target.children.length)target.textContent='課程圖片更新中，歡迎 LINE 諮詢。'},{once:true});target.append(img)}
+ if(id==='body-consultation'&&!target.children.length){const intro=document.createElement('div');intro.className='body-consultation-visual';const label=document.createElement('span');label.textContent='YOUR FIRST BODY CARE';const title=document.createElement('h3');title.textContent='從了解你開始';const caption=document.createElement('p');caption.textContent='全身按摩 × 身體保養諮詢';intro.append(label,title,caption);target.append(intro)}
  const dialog=document.querySelector('#course-dialog');dialog.showModal();dialog.scrollTop=0;document.body.style.overflow='hidden';
  mn13RecordCourse(c);
 }
@@ -1161,7 +1166,7 @@ showPage(location.hash.slice(1)||'about',false);
   if(isProtectedImage(event.target)||(selected&&selected.rangeCount&&selected.getRangeAt(0).cloneContents().querySelector('img')))event.preventDefault();
  });
 })();
-</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261227-course-layout"></script>
+</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-body-care"></script>
 <script id="mn13-ga4-links">
 (function(){
  function trackLink(event){
