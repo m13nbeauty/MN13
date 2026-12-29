@@ -24,9 +24,14 @@ function render(data){if(data.version!==1||!Array.isArray(data.courses)||!Array.
  bodyGuide.append(heroPhoto,heroCopy,firstVisit);grid.before(bodyGuide);
  const additions=el('section','body-additions');additions.hidden=true;const additionHead=el('header','body-additions-heading');additionHead.append(el('span','body-guide-eyebrow','A LITTLE EXTRA CARE'),el('h3',null,'日常加選護理'),el('p',null,'可搭配臉部或身體保養，為自己多留一段細緻照顧的時光。'));const additionGrid=el('div','body-additions-grid');additions.append(additionHead,additionGrid);grid.after(additions);
  const bodyLabels={'ocean-aroma':'溫和舒展','back-massage':'扎實放鬆','body-acid':'進階力道','ear-candle':'頭部・肩頸按摩','navel-candle':'腹部按摩'};
- function appendCourse(c,target,type){const b=el('button','service-card');b.type='button';b.dataset.category=c.category;b.onclick=()=>openCourse(c.id);const cover=image(c.images?.[0],c.title,'course-cover');if(cover)b.append(cover);else b.append(el('span','course-cover course-cover-empty',type==='body'?'MOON SPA':'MN13'));b.append(el('span','service-category',type==='body'?(bodyLabels[c.id]||c.category):c.category),el('span','service-name',c.title),el('span','service-hint',c.summary));
- if(type==='body'){const features={'ocean-aroma':'海鹽 × 全身特色按摩','back-massage':'宙原石工具 × 擀筋按摩','body-acid':'鈦金棒 × 進階部位按摩'};if(features[c.id])b.append(el('span','body-card-feature',features[c.id]));if(c.audience?.length){const tags=el('span','body-card-tags');for(const tag of c.audience.slice(0,2))tags.append(el('span',null,tag));b.append(tags)}}
- b.append(el('span','service-link','查看課程 ↗'));target.append(b)}
+ function appendCourse(c,target,type){
+ const b=el('button','service-card');b.type='button';b.dataset.category=c.category;b.onclick=()=>openCourse(c.id);
+ const cover=image(c.images?.[0],c.title,'course-cover');if(cover)b.append(cover);else b.append(el('span','course-cover course-cover-empty',type==='body'?'MOON SPA':'MN13'));
+ if(type==='body'){
+ const summaries={'ocean-aroma':'海鹽搭配特色按摩，享受全身輕盈舒展。','back-massage':'搭配擀筋手法，照顧在意的緊繃部位。','body-acid':'為熟悉深層力道的你，安排進階按摩照顧。','ear-candle':'搭配頭部、肩頸按摩，享受閉眼放鬆的時光。','navel-candle':'搭配腹部按摩，給平常少照顧的部位細緻呵護。'};
+ const copy=el('span','body-card-copy');copy.append(el('span','service-name',c.title),el('span','service-hint',summaries[c.id]||c.summary),el('span','service-link','查看課程 ↗'));b.append(copy);
+ }else b.append(el('span','service-category',c.category),el('span','service-name',c.title),el('span','service-hint',c.summary),el('span','service-link','查看課程 ↗'));
+ target.append(b)}
  let selectedType='beauty';
  function renderGroup(type){const isBody=type==='body';bodyGuide.hidden=!isBody;grid.classList.toggle('body-main-grid',isBody);selectedType=type;grid.replaceChildren();additionGrid.replaceChildren();typeTabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.serviceType===type)));const group=visible.filter(c=>courseType(c)===type),categories=isBody?[]:['all',...new Set(group.map(c=>c.category))];
  categories.forEach((category,i)=>{const b=el('button','filter'+(i===0?' active':''),category==='all'?'全部美容':category);b.type='button';b.dataset.filter=category;b.setAttribute('aria-pressed',String(i===0));b.onclick=()=>filterCourses(b);filters.append(b)});filters.hidden=isBody||!group.length;

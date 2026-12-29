@@ -1046,6 +1046,16 @@ img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none}
 #courses .body-additions-grid{gap:24px}
 @media(max-width:1250px){#courses .body-course-guide.body-photo-guide{grid-template-columns:230px minmax(0,1fr);gap:24px}#courses .body-photo-guide .body-guide-photo{width:230px;max-width:230px}.body-first-consultation{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:22px 0 0}#courses .body-first-consultation p{max-width:48em}#courses .services-grid.body-main-grid{grid-template-columns:1fr}#courses .body-main-grid .service-card+.service-card{border-left:0}}
 @media(max-width:700px){#courses .body-course-guide.body-photo-guide{grid-template-columns:1fr;gap:18px}#courses .body-photo-guide .body-guide-photo{width:min(100%,300px);max-width:300px}.body-first-consultation{grid-column:auto}#courses :is(.body-main-grid,.body-additions-grid) .service-card{grid-template-columns:100px minmax(0,1fr);padding:22px 0;gap:0 16px}#courses :is(.body-main-grid,.body-additions-grid) .course-cover{width:100px;height:100px;max-width:100px}}
+</style><style id="moon-spa-simple-cards">
+/* Simple aligned MOON SPA cards */
+#courses :is(.body-main-grid,.body-additions-grid) .service-card{grid-template-columns:128px minmax(0,1fr);grid-template-rows:auto;align-items:start;align-content:start;gap:22px;padding-top:24px;padding-bottom:24px}
+#courses :is(.body-main-grid,.body-additions-grid) .course-cover{grid-column:1;grid-row:1;align-self:start;margin:0;width:128px;height:128px}
+#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0}
+#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy .service-name{font-size:23px;line-height:1.4;margin:0;padding:0}
+#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy .service-hint{font-size:14px;line-height:1.8;margin:0;max-width:24em;flex:none}
+#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy .service-hint::before{content:none;display:none}
+#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy .service-link{font-size:13px;line-height:1.6;margin:0;align-self:flex-start}
+@media(max-width:700px){#courses :is(.body-main-grid,.body-additions-grid) .service-card{grid-template-columns:100px minmax(0,1fr);gap:16px}#courses :is(.body-main-grid,.body-additions-grid) .course-cover{width:100px;height:100px}#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy{gap:9px}#courses :is(.body-main-grid,.body-additions-grid) .body-card-copy .service-name{font-size:21px}}
 </style></head><body>
 <a class="skip-link" href="#main">跳至主要內容</a>
 <header class="site-header"><a class="logo" href="#about" onclick="showPage('about')">MN13 <span>Beauty</span></a><button aria-expanded="false" aria-label="開啟選單" class="menu-toggle" onclick="toggleMenu()">選單 <span>☰</span></button><nav aria-label="主選單" class="main-nav"><a data-page="about" href="#about" onclick="showPage('about')">關於我們</a><a data-page="courses" href="#courses" onclick="showPage('courses')" hidden>課程介紹</a><a data-page="care" href="#care" onclick="showPage('care')">保養篇</a><a data-page="diary" href="#diary" onclick="showPage('diary')" hidden>肌膚日誌</a><a data-page="booking" href="#booking" onclick="showPage('booking')">預約流程</a></nav><a class="header-book" href="https://lin.ee/8NyVW9j" rel="noopener" target="_blank">諮詢與預約 ↗</a></header>
@@ -1255,7 +1265,7 @@ showPage(location.hash.slice(1)||'about',false);
   if(isProtectedImage(event.target)||(selected&&selected.rangeCount&&selected.getRangeAt(0).cloneContents().querySelector('img')))event.preventDefault();
  });
 })();
-</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-moon-balanced"></script>
+</script><script>function switchCrystalDay(index,button){document.querySelectorAll('#crystal .crystal-stage').forEach((stage,i)=>{stage.hidden=i!==index});document.querySelectorAll('.crystal-day-switch button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));}</script><script src="backend-config.js?v=20261004-pages"></script><script src="content.js?v=20261229-moon-simple"></script>
 <script id="mn13-ga4-links">
 (function(){
  function trackLink(event){
